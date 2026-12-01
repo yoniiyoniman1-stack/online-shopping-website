@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Agaro Market | Modern online shop</title>
+  <meta name="description" content="Shop electronics, fashion, home and food. Free delivery over 5,000 Birr." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#">Agaro<span>Market</span></a>
+    <label class="search"><span class="sr">Search products</span><input id="search" type="search" placeholder="Search products" /></label>
+    <button type="button" id="theme" class="icon" aria-label="Switch light or dark theme">◐</button>
+    <button type="button" id="wishBtn" class="icon" aria-pressed="false" aria-label="Show saved items">♡ <span id="wishCount">0</span></button>
+    <button type="button" id="openCart" class="cart-btn">Cart <span id="count" class="badge">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">New season deals</p>
+        <h1>Everyday things, delivered to your door.</h1>
+        <p class="sub">Handpicked products at fair prices. Use code <strong>WELCOME10</strong> for 10% off your first order.</p>
+        <a class="cta" href="#shop">Shop now</a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span class="b1">🎧</span><span class="b2">👟</span><span class="b3">🫘</span></div>
+    </section>
+    <ul class="perks">
+      <li><strong>Free delivery</strong> over 5,000 Birr</li>
+      <li><strong>Pay on delivery</strong> or mobile money</li>
+      <li><strong>7-day returns</strong> on every order</li>
+    </ul>
+
+    <div class="controls" id="shop">
+      <div id="chips" class="chips" role="group" aria-label="Categories"></div>
+      <label class="sort">Sort
+        <select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select>
+      </label>
+    </div>
+    <p id="result" class="result" role="status"></p>
+    <section id="grid" class="grid" aria-label="Products"></section>
+    <p id="empty" class="empty" hidden>No products match. Try another search or category.</p>
+  </main>
+  <footer class="foot">© <span id="year"></span> Agaro Market. A demo store: no real payments are taken.</footer>
+
+  <dialog id="cart" class="drawer" aria-labelledby="cartTitle">
+    <div class="drawer-head"><h2 id="cartTitle">Your cart</h2><button type="button" id="closeCart" class="plain">Close</button></div>
+    <div class="ship"><p id="shipMsg"></p><div class="bar"><i id="bar"></i></div></div>
+    <ul id="items" class="items"></ul>
+    <p id="cartEmpty" class="empty" hidden>Your cart is empty.</p>
+    <div id="cartFoot">
+      <form id="promoForm" class="promo"><input id="promo" placeholder="Promo code" aria-label="Promo code" /><button type="submit">Apply</button></form>
+      <p id="promoMsg" class="small" role="status"></p>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="sub"></dd></div>
+        <div id="discRow"><dt>Discount</dt><dd id="disc"></dd></div>
+        <div><dt>Delivery</dt><dd id="ship"></dd></div>
+        <div class="grand"><dt>Total</dt><dd id="total"></dd></div>
+      </dl>
+      <button type="button" id="checkout" class="primary wide">Checkout</button>
+    </div>
+  </dialog>
+
+  <dialog id="view" class="modal" aria-labelledby="vName">
+    <div class="vthumb" id="vThumb" aria-hidden="true"></div>
+    <p class="cat" id="vCat"></p><h2 id="vName"></h2><p class="rate" id="vRate"></p>
+    <p id="vDesc"></p><p class="price" id="vPrice"></p>
+    <div class="buttons"><button type="button" id="vClose">Close</button><button type="button" id="vAdd" class="primary">Add to cart</button></div>
+  </dialog>
+
+  <dialog id="order" class="modal" aria-labelledby="orderTitle">
+    <form id="orderForm" novalidate>
+      <h2 id="orderTitle">Checkout</h2>
+      <label>Full name <input name="name" autocomplete="name" required /></label>
+      <label>Phone <input name="phone" type="tel" autocomplete="tel" placeholder="+251 9..." required /></label>
+      <label>Delivery address <input name="address" autocomplete="street-address" required /></label>
+      <label>Payment <select name="pay"><option>Cash on delivery</option><option>Mobile money</option></select></label>
+      <p id="orderTotal" class="small"></p>
+      <p id="orderError" class="error" role="alert"></p>
+      <div class="buttons"><button type="button" id="orderCancel">Back</button><button type="submit" class="primary">Place order</button></div>
+    </form>
+    <div id="done" hidden><h2>Order placed 🎉</h2><p id="doneText"></p><button type="button" id="doneClose" class="primary">Continue shopping</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
